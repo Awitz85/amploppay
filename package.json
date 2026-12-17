@@ -1,0 +1,1 @@
+{"dependencies":{"@anomaorg/anoma-app-sdk":"latest"},"description":"Private payroll & gifting envelopes on BNB Chain, powered by AnomaPay","engines":{"node":">=22"},"license":"MIT","name":"amploppay","private":true,"scripts":{"demo":"python3 -m http.server 8000"},"version":"0.1.0"}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmplopPay — Private payroll envelopes on BNB Chain</title>
+<meta name="description" content="Pay your whole team in one shielded AnomaPay transfer. Nobody sees who got how much.">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">✉️ AmplopPay</div>
+  <span class="badge badge-demo" title="Simulated locally. No on-chain transfer happens in demo mode.">DEMO MODE — no on-chain transfer</span>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Salaries on a public chain?<br>Everyone sees everyone's pay.</h1>
+    <p class="lede">AmplopPay seals each payment in an envelope. One shielded
+    multi-receiver transfer on <strong>AnomaPay</strong> pays your whole team on
+    <strong>BNB Chain</strong> — the public sees a pool total, never who got how much.
+    Recipients open their envelope with a passkey: no seed phrase, no hex address, no gas.</p>
+  </section>
+
+  <section class="card" id="builder">
+    <h2>1 · Create an envelope batch</h2>
+    <label>Batch name <input id="batchName" value="December payroll"></label>
+    <label>Token
+      <select id="token"><option>USDT</option><option>USDC</option></select>
+    </label>
+    <table id="recipients">
+      <thead><tr><th>Recipient</th><th>Amount</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="row">
+      <button id="addRecipient" class="ghost">+ Add recipient</button>
+      <span class="total">Batch total (only you see this): <strong id="total">0</strong></span>
+    </div>
+    <button id="send" class="primary">Seal &amp; send envelopes</button>
+    <p class="note">Demo mode: this simulates the shielded transfer locally in your browser.
+    Live transfers need AnomaPay backend credentials from Heliax — see README.</p>
+  </section>
+
+  <section class="card hidden" id="result">
+    <h2>2 · Envelopes sent</h2>
+    <div class="contrast">
+      <div class="panel public">
+        <h3>🌐 What the public explorer shows</h3>
+        <code id="explorerView"></code>
+        <p class="note">One shielded pool deposit. No names, no per-person amounts.</p>
+      </div>
+      <div class="panel private">
+        <h3>🔒 What each recipient sees</h3>
+        <div id="envelopes"></div>
+        <p class="note">Each person opens only their own envelope. Click one to peek
+        as that recipient.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Why envelopes?</h2>
+    <p><em>Amplop</em> is Indonesian for “envelope” — how salaries, holiday bonuses,
+    donations and angpao are handed over: sealed, personal, nobody else's business.
+    AmplopPay brings that norm on-chain with AnomaPay's shielded pool, atomic
+    multi-receiver transfers, passkey keyrings and gas abstraction.</p>
+    <ul>
+      <li><strong>Privacy is the product</strong> — payroll amounts stay private by design, not by policy.</li>
+      <li><strong>Built for non-crypto users</strong> — a link and a passkey, nothing else.</li>
+      <li><strong>One transfer, whole team</strong> — atomic multi-receiver settlement.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  AmplopPay · BNB Chain Privacy Hackathon · AnomaPay track ·
+  <a href="https://docs.anoma.net/anoma-pay-introduction">AnomaPay docs</a>
+</footer>
+<script src="src/app.js"></script>
+</body>
+</html>
